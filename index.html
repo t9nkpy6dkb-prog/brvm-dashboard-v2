@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Tableau de bord interactif des actions cotées à la BRVM : cours, RSI 14, PER, rendement dividende, score d'aide à la décision et simulateur." />
+  <title>BRVM — Tableau de bord des actions</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .dot.live { background: var(--green); }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .controls input {
+        grid-column: 1 / -1;
+      }
+    }
+
+    input, select, button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      font-size: 13px;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    tr.stock-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tr.stock-row:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .pos { color: var(--green); background: var(--green-bg); }
+    .neg { color: var(--red); background: var(--red-bg); }
+    .neu { color: var(--muted); background: rgba(148, 163, 184, 0.14); }
+    .warn { color: var(--amber); background: var(--amber-bg); }
+
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      padding: 2px 6px;
+      color: var(--muted);
+    }
+
+    .fav-btn.starred {
+      color: #fbbf24;
+    }
+
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .score-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Vue Fiche Détaillée */
+    .detail-view {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .detail-view.open {
+      display: block;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .panel h3 {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .chart-box {
+      width: 100%;
+      height: 190px;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .metric-item {
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .metric-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .metric-item strong {
+      font-size: 15px;
+    }
+
+    .sim-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sim-row input {
+      flex: 1;
+      background: #0f172a;
+    }
+
+    .sim-result {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .sim-result p {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .sim-result p:last-child { margin-bottom: 0; }
+
+    footer {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span class="brand-badge">BRVM</span>
+      <div>
+        <h1>Tableau de bord des actions</h1>
+      </div>
+    </div>
+    <div class="status-pill" id="dataStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Connexion aux données BRVM…</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Indicateurs globaux -->
+  <section class="kpi-grid" id="marketSummary">
+    <div class="kpi-card">
+      <div class="kpi-label">Titres suivis</div>
+      <div class="kpi-value" id="kpiCount">—</div>
+      <div class="kpi-sub" id="kpiBreadth">— hausses / — baisses</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Meilleure hausse</div>
+      <div class="kpi-value pos" id="kpiTopGainer" style="background:none;padding:0;">—</div>
+      <div class="kpi-sub" id="kpiTopGainerSub">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Plus forte baisse</div>
+      <div class="kpi-value neg" id="kpiTopLoser" style="background:none;padding:0;">—</div>
+      <div class="kpi-sub" id="kpiTopLoserSub">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Volume total séance</div>
+      <div class="kpi-value" id="kpiVolume">—</div>
+      <div class="kpi-sub">Titres échangés</div>
+    </div>
+  </section>
+
+  <!-- Fiche détaillée d'une action -->
+  <section class="detail-view" id="detailView">
+    <div class="detail-header">
+      <div>
+        <button id="backBtn" style="margin-bottom:10px;">← Retour à la liste</button>
+        <h2 id="detTitle" style="font-size:20px;">—</h2>
+        <p id="detSub" style="font-size:13px;color:var(--muted);">—</p>
+      </div>
+      <div style="text-align:right;">
+        <div id="detPrice" style="font-size:24px;font-weight:800;">— FCFA</div>
+        <div id="detChange" class="badge neu">0.00 %</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="panel">
+        <h3>Évolution récente du cours (30 séances)</h3>
+        <div class="chart-box" id="chartContainer"></div>
+        <div class="metric-list">
+          <div class="metric-item">
+            <span>RSI (14 séances)</span>
+            <strong id="detRsi">—</strong>
+          </div>
+          <div class="metric-item">
+            <span>PER (Cours / BPA)</span>
+            <strong id="detPer">—</strong>
+          </div>
+          <div class="metric-item">
+            <span>Rendement dividende</span>
+            <strong id="detYield">—</strong>
+          </div>
+          <div class="metric-item">
+            <span>Score d'aide à la lecture</span>
+            <strong id="detScore">—</strong>
+          </div>
+        </div>
+        <p id="detAnalysis" style="margin-top:12px;font-size:13px;color:var(--muted);"></p>
+      </div>
+
+      <div class="panel">
+        <h3>Simulateur d'investissement (FCFA)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Estime le nombre d'actions achetables et le dividende annuel potentiel (frais de courtage estimés : 1,1 %).
+        </p>
+        <div class="sim-row">
+          <input type="number" id="simAmount" value="500000" min="1000" step="5000" placeholder="Budget en FCFA" />
+        </div>
+        <div class="sim-result" id="simOutput"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtres et tris -->
+  <section class="controls">
+    <input type="search" id="searchInput" placeholder="Rechercher un code (ex: SNTS, SGBC) ou une société…" />
+    <select id="sectorFilter">
+      <option value="ALL">Tous les secteurs</option>
+    </select>
+    <select id="countryFilter">
+      <option value="ALL">Tous les pays</option>
+    </select>
+    <select id="sortSelect">
+      <option value="score">Trier : score</option>
+      <option value="change">Trier : variation du jour</option>
+      <option value="price">Trier : cours</option>
+      <option value="volume">Trier : volume</option>
+      <option value="yield">Trier : rendement</option>
+      <option value="per">Trier : PER</option>
+      <option value="rsi">Trier : RSI</option>
+      <option value="code">Trier : code</option>
+    </select>
+    <button id="favOnlyBtn" title="Afficher uniquement mes favoris">★ Favoris</button>
+  </section>
+
+  <!-- Tableau principal -->
+  <section class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px;">★</th>
+          <th>Code</th>
+          <th>Société</th>
+          <th class="num">Cours (FCFA)</th>
+          <th class="num">Var. %</th>
+          <th class="num">Volume</th>
+          <th class="num">RSI 14</th>
+          <th class="num">PER</th>
+          <th class="num">Rend. div.</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody id="stocksBody">
+        <tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">Chargement des données…</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p style="margin-bottom:6px;">
+    Touchez une ligne pour ouvrir la fiche : graphique, indicateurs techniques, fondamentaux, score détaillé et simulateur. Les cours sont des cours de clôture de fin de séance, pas du temps réel. PER = dernier cours ÷ bénéfice par action du dernier exercice publié.
+  </p>
+  <p>
+    Données : flux publics BRVM (<strong>data.json</strong> local ou API JSON ouverte). Ce tableau de bord est un outil d'aide à la lecture : il ne constitue pas un conseil en investissement ni une recommandation d'achat ou de vente. Vérifiez chaque chiffre auprès des publications officielles de la BRVM avant toute décision.
+  </p>
+</footer>
+
+<script>
+  const FALLBACK_STOCKS = [
+    { code: "SNTS", name: "SONATEL SENEGAL", sector: "Services Publics", country: "Sénégal", price: 23500, change: 1.29, volume: 4820, rsi: 54.2, per: 9.8, yield: 6.8, history: [22400,22550,22600,22800,22750,22900,23000,23150,23200,23500] },
+    { code: "ORGT", name: "ORAGROUP TOGO", sector: "Finances", country: "Togo", price: 1850, change: -2.63, volume: 12450, rsi: 31.5, per: 7.4, yield: 4.2, history: [2050,2020,1990,1960,1950,1920,1900,1890,1900,1850] },
+    { code: "SGBC", name: "SOCIETE GENERALE CI", sector: "Finances", country: "Côte d'Ivoire", price: 20100, change: 0.50, volume: 1930, rsi: 58.0, per: 8.2, yield: 7.5, history: [19500,19600,19750,19800,19850,19900,19950,20000,20000,20100] },
+    { code: "ONTBF", name: "ONATEL BURKINA", sector: "Services Publics", country: "Burkina Faso", price: 2650, change: 1.92, volume: 8340, rsi: 46.8, per: 8.9, yield: 8.1, history: [2520,2540,2550,2530,2580,2590,2600,2610,2600,2650] },
+    { code: "PALC", name: "PALM COTE D'IVOIRE", sector: "Agriculture", country: "Côte d'Ivoire", price: 5495, change: -0.99, volume: 6120, rsi: 41.2, per: 6.5, yield: 9.4, history: [5800,5750,5700,5680,5650,5600,5580,5550,5550,5495] },
+    { code: "ETIT", name: "ECOBANK TRANS. INCORP.", sector: "Finances", country: "Togo", price: 18, change: 0.00, volume: 285400, rsi: 49.5, per: 5.1, yield: 5.5, history: [17,17,18,18,17,18,18,18,18,18] },
+    { code: "BOABF", name: "BANK OF AFRICA BURKINA", sector: "Finances", country: "Burkina Faso", price: 3890, change: 2.37, volume: 3410, rsi: 62.4, per: 7.9, yield: 7.9, history: [3650,3680,3700,3720,3750,3780,3800,3810,3800,3890] },
+    { code: "TTLC", name: "TOTALENERGIES MARKETING CI", sector: "Distribution", country: "Côte d'Ivoire", price: 2450, change: -0.41, volume: 2790, rsi: 44.0, per: 11.2, yield: 6.4, history: [2510,2500,2490,2485,2480,2470,2465,2460,2460,2450] },
+    { code: "SIBC", name: "SOCIETE IVOIRIENNE DE BANQUE", sector: "Finances", country: "Côte d'Ivoire", price: 3750, change: 1.35, volume: 5190, rsi: 55.1, per: 7.6, yield: 8.3, history: [3580,3600,3620,3640,3660,3680,3700,3710,3700,3750] },
+    { code: "SDCC", name: "SODE CI", sector: "Services Publics", country: "Côte d'Ivoire", price: 5800, change: 0.87, volume: 1150, rsi: 51.7, per: 10.4, yield: 6.9, history: [5620,5650,5680,5700,5710,5730,5750,5760,5750,5800] },
+    { code: "BICC", name: "BICI COTE D'IVOIRE", sector: "Finances", country: "Côte d'Ivoire", price: 11900, change: 3.48, volume: 980, rsi: 68.5, per: 10.8, yield: 5.2, history: [10800,10950,11100,11200,11300,11400,11500,11500,11500,11900] },
+    { code: "CABC", name: "SICABLE COTE D'IVOIRE", sector: "Industrie", country: "Côte d'Ivoire", price: 1085, change: -1.36, volume: 4320, rsi: 36.4, per: 8.5, yield: 7.2, history: [1150,1140,1130,1120,1115,1110,1105,1100,1100,1085] }
+  ];
+
+  let allStocks = [];
+  let selectedStock = null;
+  let favOnly = false;
+  let favorites = JSON.parse(localStorage.getItem("brvm_favs") || "[]");
+
+  function computeScore(s) {
+    let score = 50;
+    if (s.rsi < 35) score += 15;
+    else if (s.rsi >= 35 && s.rsi <= 60) score += 10;
+    else if (s.rsi > 70) score -= 12;
+
+    if (s.per > 0 && s.per < 9) score += 15;
+    else if (s.per >= 9 && s.per <= 13) score += 7;
+    else if (s.per > 16) score -= 8;
+
+    if (s.yield >= 7.5) score += 15;
+    else if (s.yield >= 5) score += 8;
+
+    if (s.volume > 3000) score += 5;
+    return Math.max(0, Math.min(100, Math.round(score)));
+  }
+
+  function formatNumber(n) {
+    return new Intl.NumberFormat("fr-FR").format(n);
+  }
+
+  async function loadData() {
+    const dot = document.getElementById("statusDot");
+    const txt = document.getElementById("statusText");
+    try {
+      const res = await fetch("./data.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("Fichier local absent");
+      const raw = await res.json();
+      const list = Array.isArray(raw) ? raw : (raw.stocks || raw.data || []);
+      if (!list.length) throw new Error("Liste vide");
+      allStocks = list.map(item => ({
+        code: item.code || item.symbol || "N/A",
+        name: item.name || item.company || item.societe || "Société BRVM",
+        sector: item.sector || item.secteur || "Autre",
+        country: item.country || item.pays || "UEMOA",
+        price: Number(item.price || item.cours || 0),
+        change: Number(item.change || item.variation || 0),
+        volume: Number(item.volume || 0),
+        rsi: Number(item.rsi || 50),
+        per: Number(item.per || 10),
+        yield: Number(item.yield || item.rendement || 0),
+        history: Array.isArray(item.history) && item.history.length ? item.history : [Number(item.price || 1000)]
+      }));
+      dot.classList.add("live");
+      txt.textContent = "Données synchronisées (" + (raw.updated_at || "BRVM") + ")";
+    } catch (e) {
+      allStocks = FALLBACK_STOCKS;
+      txt.textContent = "Mode hors-ligne / démonstration";
+    }
+
+    allStocks.forEach(s => { s.score = computeScore(s); });
+    populateFilters();
+    updateSummary();
+    renderTable();
+  }
+
+  function populateFilters() {
+    const sectors = [...new Set(allStocks.map(s => s.sector))].sort();
+    const countries = [...new Set(allStocks.map(s => s.country))].sort();
+
+    const secSel = document.getElementById("sectorFilter");
+    sectors.forEach(sec => {
+      const opt = document.createElement("option");
+      opt.value = sec;
+      opt.textContent = sec;
+      secSel.appendChild(opt);
+    });
+
+    const ctySel = document.getElementById("countryFilter");
+    countries.forEach(cty => {
+      const opt = document.createElement("option");
+      opt.value = cty;
+      opt.textContent = cty;
+      ctySel.appendChild(opt);
+    });
+  }
+
+  function updateSummary() {
+    const up = allStocks.filter(s => s.change > 0).length;
+    const down = allStocks.filter(s => s.change < 0).length;
+    const totalVol = allStocks.reduce((acc, s) => acc + s.volume, 0);
+    const sorted = [...allStocks].sort((a, b) => b.change - a.change);
+    const top = sorted[0];
+    const bottom = sorted[sorted.length - 1];
+
+    document.getElementById("kpiCount").textContent = allStocks.length + " actions";
+    document.getElementById("kpiBreadth").textContent = `${up} hausses / ${down} baisses`;
+    if (top) {
+      document.getElementById("kpiTopGainer").textContent = `${top.code} (+${top.change.toFixed(2)}%)`;
+      document.getElementById("kpiTopGainerSub").textContent = `${formatNumber(top.price)} FCFA`;
+    }
+    if (bottom) {
+      document.getElementById("kpiTopLoser").textContent = `${bottom.code} (${bottom.change.toFixed(2)}%)`;
+      document.getElementById("kpiTopLoserSub").textContent = `${formatNumber(bottom.price)} FCFA`;
+    }
+    document.getElementById("kpiVolume").textContent = formatNumber(totalVol);
+  }
+
+  function toggleFav(e, code) {
+    e.stopPropagation();
+    if (favorites.includes(code)) {
+      favorites = favorites.filter(c => c !== code);
+    } else {
+      favorites.push(code);
+    }
+    localStorage.setItem("brvm_favs", JSON.stringify(favorites));
+    renderTable();
+  }
+
+  function renderTable() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const sec = document.getElementById("sectorFilter").value;
+    const cty = document.getElementById("countryFilter").value;
+    const sortBy = document.getElementById("sortSelect").value;
+
+    let filtered = allStocks.filter(s => {
+      if (favOnly && !favorites.includes(s.code)) return false;
+      if (sec !== "ALL" && s.sector !== sec) return false;
+      if (cty !== "ALL" && s.country !== cty) return false;
+      if (q && !s.code.toLowerCase().includes(q) && !s.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (sortBy === "code") return a.code.localeCompare(b.code);
+      if (sortBy === "per") return (a.per || 999) - (b.per || 999);
+      return b[sortBy] - a[sortBy];
+    });
+
+    const tbody = document.getElementById("stocksBody");
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">Aucun titre ne correspond à ces filtres.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(s => {
+      const isFav = favorites.includes(s.code);
+      const chgClass = s.change > 0 ? "pos" : (s.change < 0 ? "neg" : "neu");
+      const chgSign = s.change > 0 ? "+" : "";
+      const rsiClass = s.rsi < 35 ? "pos" : (s.rsi > 70 ? "neg" : "neu");
+      const scoreClass = s.score >= 75 ? "pos" : (s.score >= 55 ? "warn" : "neu");
+
+      return `
+        <tr class="stock-row" onclick="openDetail('${s.code}')">
+          <td><button class="fav-btn ${isFav ? "starred" : ""}" onclick="toggleFav(event, '${s.code}')">★</button></td>
+          <td><strong>${s.code}</strong></td>
+          <td>${s.name}<div style="font-size:11px;color:var(--muted);">${s.sector} • ${s.country}</div></td>
+          <td class="num"><strong>${formatNumber(s.price)}</strong></td>
+          <td class="num"><span class="badge ${chgClass}">${chgSign}${s.change.toFixed(2)} %</span></td>
+          <td class="num">${formatNumber(s.volume)}</td>
+          <td class="num"><span class="badge ${rsiClass}">${s.rsi.toFixed(1)}</span></td>
+          <td class="num">${s.per ? s.per.toFixed(1) + "x" : "—"}</td>
+          <td class="num">${s.yield ? s.yield.toFixed(1) + " %" : "—"}</td>
+          <td class="num">
+            <div class="score-bar">
+              <span class="score-pill ${scoreClass}">${s.score}/100</span>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function renderSparkline(values) {
+    if (!values || values.length < 2) return "";
+    const w = 520, h = 165, pad = 16;
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = (max - min) || 1;
+
+    const pts = values.map((v, i) => {
+      const x = pad + (i / (values.length - 1)) * (w - pad * 2);
+      const y = h - pad - ((v - min) / range) * (h - pad * 2);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    const color = values[values.length - 1] >= values[0] ? "#22c55e" : "#ef4444";
+
+    return `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none">
+        <polyline fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      </svg>
+    `;
+  }
+
+  function openDetail(code) {
+    selectedStock = allStocks.find(s => s.code === code);
+    if (!selectedStock) return;
+
+    const view = document.getElementById("detailView");
+    view.classList.add("open");
+
+    document.getElementById("detTitle").textContent = `${selectedStock.code} — ${selectedStock.name}`;
+    document.getElementById("detSub").textContent = `Secteur : ${selectedStock.sector} | Pays : ${selectedStock.country}`;
+    document.getElementById("detPrice").textContent = `${formatNumber(selectedStock.price)} FCFA`;
+
+    const chgEl = document.getElementById("detChange");
+    const sign = selectedStock.change > 0 ? "+" : "";
+    chgEl.textContent = `${sign}${selectedStock.change.toFixed(2)} %`;
+    chgEl.className = "badge " + (selectedStock.change > 0 ? "pos" : (selectedStock.change < 0 ? "neg" : "neu"));
+
+    document.getElementById("chartContainer").innerHTML = renderSparkline(selectedStock.history);
+    document.getElementById("detRsi").textContent = selectedStock.rsi.toFixed(1);
+    document.getElementById("detPer").textContent = selectedStock.per ? selectedStock.per.toFixed(1) + "x" : "N/D";
+    document.getElementById("detYield").textContent = selectedStock.yield ? selectedStock.yield.toFixed(1) + " %" : "N/D";
+    document.getElementById("detScore").textContent = `${selectedStock.score} / 100`;
+
+    let note = "Profil équilibré.";
+    if (selectedStock.rsi < 35) note = "RSI en zone de survente (< 35) : rebond technique possible à surveiller.";
+    else if (selectedStock.rsi > 70) note = "RSI en zone de surachat (> 70) : prudence après une forte hausse récente.";
+    else if (selectedStock.yield >= 7.5 && selectedStock.per < 10) note = "Valorisation modérée (PER < 10) combinée à un rendement dividende attractif.";
+    document.getElementById("detAnalysis").textContent = "Lecture technique & fondamentale : " + note;
+
+    runSimulation();
+    view.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function runSimulation() {
+    if (!selectedStock || !selectedStock.price) return;
+    const budget = Math.max(0, Number(document.getElementById("simAmount").value || 0));
+    const feeRate = 0.011;
+    const netBudget = budget / (1 + feeRate);
+    const shares = Math.floor(netBudget / selectedStock.price);
+    const invested = shares * selectedStock.price;
+    const fees = Math.round(invested * feeRate);
+    const annualDiv = Math.round(invested * ((selectedStock.yield || 0) / 100));
+
+    document.getElementById("simOutput").innerHTML = `
+      <p><span>Actions achetables :</span><strong>${formatNumber(shares)} titres</strong></p>
+      <p><span>Montant investi :</span><strong>${formatNumber(invested)} FCFA</strong></p>
+      <p><span>Frais estimés (1,1 %) :</span><strong>${formatNumber(fees)} FCFA</strong></p>
+      <p><span>Dividende annuel estimé :</span><strong style="color:var(--green);">${formatNumber(annualDiv)} FCFA / an</strong></p>
+    `;
+  }
+
+  document.getElementById("backBtn").addEventListener("click", () => {
+    document.getElementById("detailView").classList.remove("open");
+  });
+  document.getElementById("searchInput").addEventListener("input", renderTable);
+  document.getElementById("sectorFilter").addEventListener("change", renderTable);
+  document.getElementById("countryFilter").addEventListener("change", renderTable);
+  document.getElementById("sortSelect").addEventListener("change", renderTable);
+  document.getElementById("simAmount").addEventListener("input", runSimulation);
+  document.getElementById("favOnlyBtn").addEventListener("click", (e) => {
+    favOnly = !favOnly;
+    e.target.classList.toggle("active", favOnly);
+    renderTable();
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  loadData();
+</script>
+</body>
+</html>

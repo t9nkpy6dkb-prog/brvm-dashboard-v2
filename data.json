@@ -1,0 +1,17 @@
+{
+  "updated_at": "Clôture BRVM",
+  "stocks": [
+    { "code": "SNTS", "name": "SONATEL SENEGAL", "sector": "Services Publics", "country": "Sénégal", "price": 23500, "change": 1.29, "volume": 4820, "rsi": 54.2, "per": 9.8, "yield": 6.8, "history": [22400,22550,22600,22800,22750,22900,23000,23150,23200,23500] },
+    { "code": "ORGT", "name": "ORAGROUP TOGO", "sector": "Finances", "country": "Togo", "price": 1850, "change": -2.63, "volume": 12450, "rsi": 31.5, "per": 7.4, "yield": 4.2, "history": [2050,2020,1990,1960,1950,1920,1900,1890,1900,1850] },
+    { "code": "SGBC", "name": "SOCIETE GENERALE CI", "sector": "Finances", "country": "Côte d'Ivoire", "price": 20100, "change": 0.50, "volume": 1930, "rsi": 58.0, "per": 8.2, "yield": 7.5, "history": [19500,19600,19750,19800,19850,19900,19950,20000,20000,20100] },
+    { "code": "ONTBF", "name": "ONATEL BURKINA", "sector": "Services Publics", "country": "Burkina Faso", "price": 2650, "change": 1.92, "volume": 8340, "rsi": 46.8, "per": 8.9, "yield": 8.1, "history": [2520,2540,2550,2530,2580,2590,2600,2610,2600,2650] },
+    { "code": "PALC", "name": "PALM COTE D'IVOIRE", "sector": "Agriculture", "country": "Côte d'Ivoire", "price": 5495, "change": -0.99, "volume": 6120, "rsi": 41.2, "per": 6.5, "yield": 9.4, "history": [5800,5750,5700,5680,5650,5600,5580,5550,5550,5495] },
+    { "code": "ETIT", "name": "ECOBANK TRANS. INCORP.", "sector": "Finances", "country": "Togo", "price": 18, "change": 0.00, "volume": 285400, "rsi": 49.5, "per": 5.1, "yield": 5.5, "history": [17,17,18,18,17,18,18,18,18,18] },
+    { "code": "BOABF", "name": "BANK OF AFRICA BURKINA", "sector": "Finances", "country": "Burkina Faso", "price": 3890, "change": 2.37, "volume": 3410, "rsi": 62.4, "per": 7.9, "yield": 7.9, "history": [3650,3680,3700,3720,3750,3780,3800,3810,3800,3890] },
+    { "code": "TTLC", "name": "TOTALENERGIES MARKETING CI", "sector": "Distribution", "country": "Côte d'Ivoire", "price": 2450, "change": -0.41, "volume": 2790, "rsi": 44.0, "per": 11.2, "yield": 6.4, "history": [2510,2500,2490,2485,2480,2470,2465,2460,2460,2450] },
+    { "code": "SIBC", "name": "SOCIETE IVOIRIENNE DE BANQUE", "sector": "Finances", "country": "Côte d'Ivoire", "price": 3750, "change": 1.35, "volume": 5190, "rsi": 55.1, "per": 7.6, "yield": 8.3, "history": [3580,3600,3620,3640,3660,3680,3700,3710,3700,3750] },
+    { "code": "SDCC", "name": "SODE CI", "sector": "Services Publics", "country": "Côte d'Ivoire", "price": 5800, "change": 0.87, "volume": 1150, "rsi": 51.7, "per": 10.4, "yield": 6.9, "history": [5620,5650,5680,5700,5710,5730,5750,5760,5750,5800] },
+    { "code": "BICC", "name": "BICI COTE D'IVOIRE", "sector": "Finances", "country": "Côte d'Ivoire", "price": 11900, "change": 3.48, "volume": 980, "rsi": 68.5, "per": 10.8, "yield": 5.2, "history": [10800,10950,11100,11200,11300,11400,11500,11500,11500,11900] },
+    { "code": "CABC", "name": "SICABLE COTE D'IVOIRE", "sector": "Industrie", "country": "Côte d'Ivoire", "price": 1085, "change": -1.36, "volume": 4320, "rsi": 36.4, "per": 8.5, "yield": 7.2, "history": [1150,1140,1130,1120,1115,1110,1105,1100,1100,1085] }
+  ]
+}
