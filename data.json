@@ -1,15 +1,15 @@
 {
-  "updated_at": "30/12/2026 16:57 UTC (48/48 en direct)",
+  "updated_at": "31/12/2026 17:08 UTC (48/48 en direct)",
   "stocks": [
     {
       "code": "ABJC",
       "name": "SERVAIR ABIDJAN  COTE D'IVOIRE",
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
-      "price": 2795.0,
-      "change": 3.52,
-      "volume": 517,
-      "rsi": 100.0,
+      "price": 2700.0,
+      "change": -3.4,
+      "volume": 338,
+      "rsi": 67.1,
       "per": 9.9,
       "yield": 6.1,
       "history": [
@@ -23,7 +23,8 @@
         2678,
         2689,
         2700,
-        2795.0
+        2795.0,
+        2700.0
       ]
     },
     {
@@ -31,10 +32,10 @@
       "name": "BRIDGE BANK GROUP COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 7955.0,
-      "change": -0.31,
-      "volume": 36199,
-      "rsi": 92.7,
+      "price": 8180.0,
+      "change": 2.83,
+      "volume": 12242,
+      "rsi": 95.6,
       "per": 8.4,
       "yield": 6.8,
       "history": [
@@ -49,7 +50,8 @@
         7918,
         7950,
         7980.0,
-        7955.0
+        7955.0,
+        8180.0
       ]
     },
     {
@@ -57,10 +59,10 @@
       "name": "BANQUE INTERNATIONALE POUR L’INDUSTRIE ET LE COMMERCE DU BENIN",
       "sector": "Finances",
       "country": "Bénin",
-      "price": 7180.0,
-      "change": 0.63,
-      "volume": 928,
-      "rsi": 95.3,
+      "price": 7200.0,
+      "change": 0.28,
+      "volume": 570,
+      "rsi": 95.6,
       "per": 8.5,
       "yield": 6.4,
       "history": [
@@ -75,7 +77,8 @@
         7121,
         7150,
         7135.0,
-        7180.0
+        7180.0,
+        7200.0
       ]
     },
     {
@@ -83,9 +86,9 @@
       "name": "BICI COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 28140.0,
-      "change": -0.04,
-      "volume": 111,
+      "price": 28150.0,
+      "change": 0.04,
+      "volume": 156,
       "rsi": 99.0,
       "per": 10.8,
       "yield": 5.2,
@@ -100,7 +103,8 @@
         27924,
         28037,
         28150,
-        28140.0
+        28140.0,
+        28150.0
       ]
     },
     {
@@ -109,8 +113,8 @@
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
       "price": 1800.0,
-      "change": -1.1,
-      "volume": 39,
+      "change": 0.0,
+      "volume": 35,
       "rsi": 49.0,
       "per": 9.1,
       "yield": 7.0,
@@ -134,10 +138,10 @@
       "name": "BANK OF AFRICA BENIN",
       "sector": "Finances",
       "country": "Bénin",
-      "price": 8100.0,
-      "change": 0.62,
-      "volume": 48253,
-      "rsi": 100.0,
+      "price": 8000.0,
+      "change": -1.23,
+      "volume": 1297,
+      "rsi": 79.5,
       "per": 7.8,
       "yield": 8.0,
       "history": [
@@ -152,7 +156,8 @@
         7968,
         8000,
         8050.0,
-        8100.0
+        8100.0,
+        8000.0
       ]
     },
     {
@@ -161,8 +166,8 @@
       "sector": "Finances",
       "country": "Burkina Faso",
       "price": 7900.0,
-      "change": 3.95,
-      "volume": 11692,
+      "change": 0.0,
+      "volume": 2929,
       "rsi": 100.0,
       "per": 7.9,
       "yield": 7.9,
@@ -186,10 +191,10 @@
       "name": "BANK OF AFRICA COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 11540.0,
-      "change": 3.96,
-      "volume": 7520,
-      "rsi": 100.0,
+      "price": 11200.0,
+      "change": -2.95,
+      "volume": 1296,
+      "rsi": 76.0,
       "per": 8.1,
       "yield": 7.6,
       "history": [
@@ -204,7 +209,8 @@
         10807,
         10850,
         11100.0,
-        11540.0
+        11540.0,
+        11200.0
       ]
     },
     {
@@ -213,8 +219,8 @@
       "sector": "Finances",
       "country": "Mali",
       "price": 5300.0,
-      "change": -1.85,
-      "volume": 10187,
+      "change": 0.0,
+      "volume": 10110,
       "rsi": 66.4,
       "per": 7.4,
       "yield": 7.2,
@@ -237,9 +243,9 @@
       "name": "BANK OF AFRICA NIGER",
       "sector": "Finances",
       "country": "Niger",
-      "price": 4695.0,
-      "change": 0.0,
-      "volume": 6316,
+      "price": 5045.0,
+      "change": 7.45,
+      "volume": 20840,
       "rsi": 100.0,
       "per": 7.5,
       "yield": 8.2,
@@ -254,7 +260,8 @@
         4652,
         4671,
         4690,
-        4695.0
+        4695.0,
+        5045.0
       ]
     },
     {
@@ -262,10 +269,10 @@
       "name": "BANK OF AFRICA SENEGAL",
       "sector": "Finances",
       "country": "Sénégal",
-      "price": 7795.0,
-      "change": 2.5,
-      "volume": 5026,
-      "rsi": 91.2,
+      "price": 8000.0,
+      "change": 2.63,
+      "volume": 2295,
+      "rsi": 93.7,
       "per": 8.0,
       "yield": 7.4,
       "history": [
@@ -280,7 +287,8 @@
         7619,
         7650,
         7605.0,
-        7795.0
+        7795.0,
+        8000.0
       ]
     },
     {
@@ -289,8 +297,8 @@
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
       "price": 2300.0,
-      "change": -4.17,
-      "volume": 2507,
+      "change": 0.0,
+      "volume": 770,
       "rsi": 47.4,
       "per": 8.5,
       "yield": 7.2,
@@ -313,10 +321,10 @@
       "name": "CORIS BANK INTERNATIONAL BURKINA FASO",
       "sector": "Finances",
       "country": "Burkina Faso",
-      "price": 27500.0,
-      "change": 0.05,
-      "volume": 760,
-      "rsi": 99.0,
+      "price": 29560.0,
+      "change": 7.49,
+      "volume": 5425,
+      "rsi": 99.7,
       "per": 7.1,
       "yield": 8.5,
       "history": [
@@ -331,7 +339,8 @@
         27385,
         27495,
         27485.0,
-        27500.0
+        27500.0,
+        29560.0
       ]
     },
     {
@@ -340,8 +349,8 @@
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
       "price": 1255.0,
-      "change": -0.4,
-      "volume": 963,
+      "change": 0.0,
+      "volume": 160,
       "rsi": 93.8,
       "per": 10.7,
       "yield": 5.4,
@@ -365,10 +374,10 @@
       "name": "CIE COTE D'IVOIRE",
       "sector": "Services Publics",
       "country": "Côte d'Ivoire",
-      "price": 4175.0,
-      "change": -0.6,
-      "volume": 3714,
-      "rsi": 87.7,
+      "price": 3900.0,
+      "change": -6.59,
+      "volume": 19129,
+      "rsi": 37.2,
       "per": 10.1,
       "yield": 7.1,
       "history": [
@@ -383,7 +392,8 @@
         4158,
         4175,
         4200.0,
-        4175.0
+        4175.0,
+        3900.0
       ]
     },
     {
@@ -391,9 +401,9 @@
       "name": "ECOBANK COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 15500.0,
-      "change": 3.33,
-      "volume": 2068,
+      "price": 16150.0,
+      "change": 4.19,
+      "volume": 1998,
       "rsi": 100.0,
       "per": 7.7,
       "yield": 8.1,
@@ -409,7 +419,8 @@
         14432,
         14490,
         15000.0,
-        15500.0
+        15500.0,
+        16150.0
       ]
     },
     {
@@ -417,9 +428,9 @@
       "name": "Ecobank Transnational Incorporated TOGO",
       "sector": "Finances",
       "country": "Togo",
-      "price": 50.0,
-      "change": 2.04,
-      "volume": 291798,
+      "price": 53.0,
+      "change": 6.0,
+      "volume": 2957597,
       "rsi": 100.0,
       "per": 5.1,
       "yield": 5.5,
@@ -435,7 +446,8 @@
         47,
         48,
         49.0,
-        50.0
+        50.0,
+        53.0
       ]
     },
     {
@@ -443,10 +455,10 @@
       "name": "FILTISAC COTE D'IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 1440.0,
-      "change": 0.0,
-      "volume": 682,
-      "rsi": 84.4,
+      "price": 1500.0,
+      "change": 4.17,
+      "volume": 122,
+      "rsi": 91.9,
       "per": 8.8,
       "yield": 7.0,
       "history": [
@@ -460,7 +472,8 @@
         1438,
         1444,
         1450,
-        1440.0
+        1440.0,
+        1500.0
       ]
     },
     {
@@ -468,10 +481,10 @@
       "name": "LOTERIE NATIONALE DU BENIN",
       "sector": "Autres",
       "country": "Bénin",
-      "price": 3730.0,
-      "change": 5.97,
-      "volume": 150,
-      "rsi": 65.7,
+      "price": 3720.0,
+      "change": -0.27,
+      "volume": 524,
+      "rsi": 64.5,
       "per": 8.3,
       "yield": 7.8,
       "history": [
@@ -486,7 +499,8 @@
         3685,
         3700,
         3520.0,
-        3730.0
+        3730.0,
+        3720.0
       ]
     },
     {
@@ -495,8 +509,8 @@
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
       "price": 1850.0,
-      "change": 2.78,
-      "volume": 470,
+      "change": 0.0,
+      "volume": 237,
       "rsi": 100.0,
       "per": 8.0,
       "yield": 6.5,
@@ -520,10 +534,10 @@
       "name": "NSIA BANQUE COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 15900.0,
-      "change": 0.0,
-      "volume": 3784,
-      "rsi": 100.0,
+      "price": 15895.0,
+      "change": -0.03,
+      "volume": 426,
+      "rsi": 99.5,
       "per": 7.3,
       "yield": 7.8,
       "history": [
@@ -537,7 +551,8 @@
         15391,
         15453,
         15515,
-        15900.0
+        15900.0,
+        15895.0
       ]
     },
     {
@@ -545,10 +560,10 @@
       "name": "NESTLE COTE D'IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 11455.0,
-      "change": -1.88,
-      "volume": 616,
-      "rsi": 73.3,
+      "price": 11690.0,
+      "change": 2.05,
+      "volume": 534,
+      "rsi": 79.2,
       "per": 11.5,
       "yield": 6.0,
       "history": [
@@ -563,7 +578,8 @@
         11439,
         11485,
         11675.0,
-        11455.0
+        11455.0,
+        11690.0
       ]
     },
     {
@@ -571,10 +587,10 @@
       "name": "ONATEL BURKINA FASO",
       "sector": "Services Publics",
       "country": "Burkina Faso",
-      "price": 2785.0,
-      "change": -0.18,
-      "volume": 21779,
-      "rsi": 95.2,
+      "price": 2770.0,
+      "change": -0.54,
+      "volume": 205,
+      "rsi": 83.2,
       "per": 8.9,
       "yield": 8.1,
       "history": [
@@ -588,7 +604,8 @@
         2768,
         2779,
         2790,
-        2785.0
+        2785.0,
+        2770.0
       ]
     },
     {
@@ -596,9 +613,9 @@
       "name": "ORANGE COTE D'IVOIRE",
       "sector": "Services Publics",
       "country": "Côte d'Ivoire",
-      "price": 21300.0,
-      "change": 1.43,
-      "volume": 9187,
+      "price": 22300.0,
+      "change": 4.69,
+      "volume": 4987,
       "rsi": 100.0,
       "per": 11.8,
       "yield": 5.8,
@@ -614,7 +631,8 @@
         19626,
         19705,
         21000.0,
-        21300.0
+        21300.0,
+        22300.0
       ]
     },
     {
@@ -623,8 +641,8 @@
       "sector": "Finances",
       "country": "Togo",
       "price": 2595.0,
-      "change": -0.19,
-      "volume": 315,
+      "change": 0.0,
+      "volume": 2394,
       "rsi": 94.7,
       "per": 7.4,
       "yield": 4.2,
@@ -647,9 +665,9 @@
       "name": "PALM COTE D'IVOIRE",
       "sector": "Agriculture",
       "country": "Côte d'Ivoire",
-      "price": 7575.0,
-      "change": 0.0,
-      "volume": 673,
+      "price": 8000.0,
+      "change": 5.61,
+      "volume": 1762,
       "rsi": 100.0,
       "per": 6.5,
       "yield": 9.4,
@@ -664,7 +682,8 @@
         7490,
         7520,
         7550,
-        7575.0
+        7575.0,
+        8000.0
       ]
     },
     {
@@ -673,8 +692,8 @@
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
       "price": 3900.0,
-      "change": 6.85,
-      "volume": 701,
+      "change": 0.0,
+      "volume": 1315,
       "rsi": 100.0,
       "per": 9.4,
       "yield": 6.7,
@@ -698,10 +717,10 @@
       "name": "SAFCA COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 2530.0,
-      "change": 0.0,
-      "volume": 2909,
-      "rsi": 81.8,
+      "price": 2500.0,
+      "change": -1.19,
+      "volume": 3510,
+      "rsi": 64.3,
       "per": 9.6,
       "yield": 4.0,
       "history": [
@@ -715,7 +734,8 @@
         2530,
         2540,
         2550,
-        2530.0
+        2530.0,
+        2500.0
       ]
     },
     {
@@ -723,10 +743,10 @@
       "name": "SUCRIVOIRE COTE D'IVOIRE",
       "sector": "Agriculture",
       "country": "Côte d'Ivoire",
-      "price": 1135.0,
-      "change": -2.58,
-      "volume": 7467,
-      "rsi": 71.7,
+      "price": 1140.0,
+      "change": 0.44,
+      "volume": 3613,
+      "rsi": 73.0,
       "per": 7.2,
       "yield": 8.0,
       "history": [
@@ -741,7 +761,8 @@
         1121,
         1125,
         1165.0,
-        1135.0
+        1135.0,
+        1140.0
       ]
     },
     {
@@ -749,10 +770,10 @@
       "name": "SODE COTE D'IVOIRE",
       "sector": "Services Publics",
       "country": "Côte d'Ivoire",
-      "price": 10900.0,
-      "change": -0.91,
-      "volume": 1070,
-      "rsi": 80.0,
+      "price": 11135.0,
+      "change": 2.16,
+      "volume": 373,
+      "rsi": 86.4,
       "per": 10.4,
       "yield": 6.9,
       "history": [
@@ -767,7 +788,8 @@
         10951,
         10995,
         11000.0,
-        10900.0
+        10900.0,
+        11135.0
       ]
     },
     {
@@ -775,9 +797,9 @@
       "name": "AFRICA GLOBAL LOGISTICS COTE D'IVOIRE",
       "sector": "Transport",
       "country": "Côte d'Ivoire",
-      "price": 2745.0,
-      "change": 0.73,
-      "volume": 11376,
+      "price": 2800.0,
+      "change": 2.0,
+      "volume": 11874,
       "rsi": 100.0,
       "per": 9.0,
       "yield": 7.3,
@@ -793,7 +815,8 @@
         2550,
         2560,
         2725.0,
-        2745.0
+        2745.0,
+        2800.0
       ]
     },
     {
@@ -826,8 +849,8 @@
       "sector": "Finances",
       "country": "Côte d'Ivoire",
       "price": 37100.0,
-      "change": -0.09,
-      "volume": 1610,
+      "change": 0.0,
+      "volume": 2071,
       "rsi": 97.5,
       "per": 8.2,
       "yield": 7.5,
@@ -851,10 +874,10 @@
       "name": "VIVO ENERGY COTE D'IVOIRE",
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
-      "price": 1980.0,
-      "change": 1.54,
-      "volume": 5605,
-      "rsi": 100.0,
+      "price": 1950.0,
+      "change": -1.52,
+      "volume": 316,
+      "rsi": 78.1,
       "per": 9.2,
       "yield": 6.5,
       "history": [
@@ -869,7 +892,8 @@
         1937,
         1945,
         1950.0,
-        1980.0
+        1980.0,
+        1950.0
       ]
     },
     {
@@ -877,9 +901,9 @@
       "name": "SOCIETE IVOIRIENNE DE BANQUE COTE D'IVOIRE",
       "sector": "Finances",
       "country": "Côte d'Ivoire",
-      "price": 7180.0,
-      "change": 0.0,
-      "volume": 25756,
+      "price": 7195.0,
+      "change": 0.21,
+      "volume": 1771,
       "rsi": 100.0,
       "per": 7.6,
       "yield": 8.3,
@@ -894,7 +918,8 @@
         6999,
         7027,
         7055,
-        7180.0
+        7180.0,
+        7195.0
       ]
     },
     {
@@ -926,10 +951,10 @@
       "name": "ERIUM COTE D’IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 1390.0,
-      "change": -7.33,
-      "volume": 3148,
-      "rsi": 28.6,
+      "price": 1480.0,
+      "change": 6.47,
+      "volume": 2577,
+      "rsi": 51.6,
       "per": 10.2,
       "yield": 5.1,
       "history": [
@@ -944,7 +969,8 @@
         1519,
         1525,
         1500.0,
-        1390.0
+        1390.0,
+        1480.0
       ]
     },
     {
@@ -952,10 +978,10 @@
       "name": "SOLIBRA COTE D'IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 37500.0,
-      "change": -1.32,
-      "volume": 482,
-      "rsi": 78.7,
+      "price": 40000.0,
+      "change": 6.67,
+      "volume": 248,
+      "rsi": 89.7,
       "per": 12.1,
       "yield": 4.9,
       "history": [
@@ -970,7 +996,8 @@
         37350,
         37500,
         38000.0,
-        37500.0
+        37500.0,
+        40000.0
       ]
     },
     {
@@ -980,7 +1007,7 @@
       "country": "Côte d'Ivoire",
       "price": 17650.0,
       "change": 0.0,
-      "volume": 1647,
+      "volume": 202,
       "rsi": 100.0,
       "per": 9.5,
       "yield": 6.2,
@@ -1003,8 +1030,8 @@
       "sector": "Services Publics",
       "country": "Sénégal",
       "price": 4100.0,
-      "change": 2.63,
-      "volume": 275290,
+      "change": 0.0,
+      "volume": 82594,
       "rsi": 100.0,
       "per": 9.8,
       "yield": 6.8,
@@ -1028,10 +1055,10 @@
       "name": "SOGB COTE D'IVOIRE",
       "sector": "Agriculture",
       "country": "Côte d'Ivoire",
-      "price": 8000.0,
-      "change": -1.23,
-      "volume": 206,
-      "rsi": 82.1,
+      "price": 7895.0,
+      "change": -1.31,
+      "volume": 384,
+      "rsi": 69.1,
       "per": 6.9,
       "yield": 8.8,
       "history": [
@@ -1046,7 +1073,8 @@
         7898,
         7930,
         8100.0,
-        8000.0
+        8000.0,
+        7895.0
       ]
     },
     {
@@ -1054,10 +1082,10 @@
       "name": "SAPH COTE D'IVOIRE",
       "sector": "Agriculture",
       "country": "Côte d'Ivoire",
-      "price": 7555.0,
-      "change": -0.59,
-      "volume": 940,
-      "rsi": 87.5,
+      "price": 7600.0,
+      "change": 0.6,
+      "volume": 1362,
+      "rsi": 88.9,
       "per": 6.4,
       "yield": 9.1,
       "history": [
@@ -1072,7 +1100,8 @@
         7525,
         7555,
         7600.0,
-        7555.0
+        7555.0,
+        7600.0
       ]
     },
     {
@@ -1080,9 +1109,9 @@
       "name": "SETAO COTE D'IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 2385.0,
-      "change": 0.0,
-      "volume": 3138,
+      "price": 2430.0,
+      "change": 1.89,
+      "volume": 2647,
       "rsi": 100.0,
       "per": 9.3,
       "yield": 5.6,
@@ -1097,7 +1126,8 @@
         2272,
         2281,
         2290,
-        2385.0
+        2385.0,
+        2430.0
       ]
     },
     {
@@ -1105,10 +1135,10 @@
       "name": "SITAB COTE D'IVOIRE",
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
-      "price": 20990.0,
-      "change": -0.05,
-      "volume": 776,
-      "rsi": 99.2,
+      "price": 21500.0,
+      "change": 2.43,
+      "volume": 4606,
+      "rsi": 99.4,
       "per": 8.6,
       "yield": 7.7,
       "history": [
@@ -1123,7 +1153,8 @@
         20368,
         20450,
         21000.0,
-        20990.0
+        20990.0,
+        21500.0
       ]
     },
     {
@@ -1131,10 +1162,10 @@
       "name": "TOTALENERGIES MARKETING COTE D'IVOIRE",
       "sector": "Distribution",
       "country": "Côte d'Ivoire",
-      "price": 2900.0,
-      "change": 3.39,
-      "volume": 4214,
-      "rsi": 95.1,
+      "price": 2890.0,
+      "change": -0.34,
+      "volume": 4692,
+      "rsi": 90.7,
       "per": 11.2,
       "yield": 6.4,
       "history": [
@@ -1149,7 +1180,8 @@
         2804,
         2815,
         2805.0,
-        2900.0
+        2900.0,
+        2890.0
       ]
     },
     {
@@ -1159,7 +1191,7 @@
       "country": "Sénégal",
       "price": 3400.0,
       "change": 0.0,
-      "volume": 11038,
+      "volume": 5213,
       "rsi": 100.0,
       "per": 10.5,
       "yield": 6.9,
@@ -1207,8 +1239,8 @@
       "sector": "Industrie",
       "country": "Côte d'Ivoire",
       "price": 1670.0,
-      "change": -0.89,
-      "volume": 23364,
+      "change": 0.0,
+      "volume": 12941,
       "rsi": 75.9,
       "per": 8.4,
       "yield": 6.8,
